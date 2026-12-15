@@ -11,15 +11,18 @@ Copie du modèle de la factory : l'outil des cartes refuse une carte si ce fichi
 - Signale en P1 un changement hors du but de la carte (fichier, fonctionnalité ou dépendance sans rapport avec sa liste de comportements).
 - Exception : une branche `docs/scoping` (cadrage) ou `chore/<sujet>` (maintenance) n'a pas de carte ; son but est écrit dans la description de la PR. Relis-la avec la même exigence, et signale en P1 un changement hors de ce but.
 - Ce que doit faire l'application en entier : `spec.md` ; choix techniques : `docs/decisions/`. Signale en P1 un changement qui les contredit.
+- Si la liste de comportements de la carte manque, ou a changé dans cette PR, ne conclus pas favorablement : signale-le en P0.
 
 ### Les tests
 - Les tests (`tests/`) sont écrits et validés avant le code. Signale en P0 tout test supprimé, ignoré (`skip`, `todo`), affaibli (vérification retirée ou rendue toujours vraie) ou contourné par le code (code qui détecte qu'il tourne sous test, valeur écrite en dur pour faire passer un test).
+- Signale en P1 un comportement important sans test suffisant, un test qui ne vérifie que la présence d'un élément, ou un résultat attendu calculé par la même méthode que le code testé : les valeurs attendues viennent de `spec.md` ou de la fiche de la carte.
+- Signale en P1 une régression d'une carte précédente, et une différence visible importante avec une maquette disponible. Dis clairement ce que tu n'as pas pu contrôler avec ce que tu as reçu.
 - Signale en P0 un changement de `package.json`, `.github/`, `.nvmrc`, du lanceur de tests ou d'un réglage d'outil de contrôle (html-validate, Stylelint, Prettier, Lighthouse, axe) qui ferait passer des tests ou des contrôles sans les exécuter vraiment.
 
 ### Sécurité, données et licence
 - Signale en P0 un secret (clé, jeton, mot de passe) dans le code ou l'historique.
-- Signale en P0 un fichier de design du défi (`.fig`, `.sketch`, `.xd`, export du Figma) ajouté au dépôt, ou un changement du `.gitignore` du défi : la licence de Frontend Mentor interdit de les diffuser.
-- Les noms et photos de `data.json` et de `challenge/` sont fictifs, fournis par le défi : pas de remarque. Signale en P0 toute autre donnée d'une vraie personne.
+- Signale en P0 un fichier du paquet du défi hors de `challenge/starter-code/` (brief `README.md`, `preview.jpg`, `README-template.md`, `.fig`, `.sketch`, `.xd`, export du Figma) ajouté au dépôt, ou un changement du `.gitignore` du défi ou de `challenge/.gitignore` : la licence de Frontend Mentor interdit de les diffuser.
+- Les noms et photos de `data.json` et de `challenge/starter-code/` viennent du défi : vérifie qu'un nom ou une photo de l'application vient bien de là. Signale en P0 tout nom ou photo d'une autre provenance.
 - L'application n'a ni serveur, ni compte, ni base de données : les changements restent dans le navigateur. Signale en P1 tout code qui envoie des données sur le réseau ou charge une ressource d'un tiers (police, script, image).
 
 ### Qualité visible
