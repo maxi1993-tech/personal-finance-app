@@ -175,6 +175,7 @@ Chaque numéro de `docs/design/web-project-checklist.md` (liste de l'usine) a sa
 | F07 | Chaque carte : survol et focus, demandés par le brief |
 | F08 | Ne s'applique pas : application, rien à imprimer |
 | F09 | CI : Lighthouse (images trop lourdes ou trop grandes) |
+| F10 | § 3, états vides et erreurs ; cartes P07, P16, P33 |
 | G01 | CI : Lighthouse, seuils fixés à la décision technique |
 | G02 | CI : Lighthouse, poids maximal chiffré à la maintenance des contrôles |
 | G03 | CI : Lighthouse (décalage à l'affichage) |
@@ -189,7 +190,8 @@ Chaque numéro de `docs/design/web-project-checklist.md` (liste de l'usine) a sa
 | I01 | CI : validation du HTML et du CSS |
 | I02 | § 4 ; CI : trois moteurs ; carte de publication : vrais navigateurs |
 | I03 | § 4 : écart assumé, message sans JavaScript |
-| I04 | CI : validation du HTML |
+| I04 | CI : Lighthouse (réglage mobile) et tests de la page (encodage) ; outil exact prouvé à la maintenance des contrôles |
+| I05 | § 3, données gardées ; cartes qui changent une donnée, P32, P33 |
 | J01 | § 5 |
 | J02 | Ne s'applique pas : adresse `github.io` gratuite |
 | J03 | § 5 |
