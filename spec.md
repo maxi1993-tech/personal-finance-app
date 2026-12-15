@@ -26,7 +26,7 @@ Hors de l'application, pour l'instant : serveur, base de données, comptes et co
 
 ## 3. Comportements attendus
 
-Date du jour de l'application : le 19 août 2024, date de la dernière transaction (Emma Richardson). « Ce mois-ci » veut dire août 2024. Les chiffres de référence ci-dessous sont calculés depuis `data.json` et, quand c'est dit, comparés à l'aperçu du défi (`challenge/preview.jpg`, hors du dépôt) : ils servent d'exemples dans les cartes, établis sans le code de l'application.
+Date du jour de l'application : le 19 août 2024, jour de la dernière transaction. « Ce mois-ci » veut dire août 2024. Le jour et le mois d'une transaction se lisent en UTC, comme ses dates dans `data.json`, quel que soit le fuseau du navigateur. Les chiffres de référence ci-dessous sont calculés depuis `data.json` et, quand c'est dit, comparés à l'aperçu du défi (`challenge/preview.jpg`, hors du dépôt) : ils servent d'exemples dans les cartes, établis sans le code de l'application.
 
 Navigation : un menu mène aux cinq pages ; sur ordinateur, il peut être réduit (« Minimize Menu ») ; une page par adresse : `index.html`, `transactions.html`, `budgets.html`, `pots.html`, `recurring-bills.html` (décision `2026-12-15-stack-and-tools`).
 
@@ -37,7 +37,7 @@ Vue d'ensemble :
 Transactions :
 - 49 transactions, dix par page : cinq pages, la dernière en a neuf ;
 - recherche par nom (sans tenir compte des majuscules), filtre par catégorie (les dix catégories du brief) et tri s'appliquent ensemble à toutes les transactions, avant le découpage en pages ; changer un critère ramène à la page 1 ; aucun résultat : un message le dit, et on peut effacer les critères ;
-- tris : plus récentes, plus anciennes, A à Z, Z à A, montant le plus haut, le plus bas ; le montant se compare avec son signe (une entrée de +50 $ passe avant une dépense de −10 $, elle-même avant −100 $ ; supposé, à comparer aux maquettes) ; à égalité, la plus récente d'abord.
+- tris : plus récentes, plus anciennes, A à Z, Z à A, montant le plus haut, le plus bas ; le montant se compare avec son signe (une entrée de +50 $ passe avant une dépense de −10 $, elle-même avant −100 $ ; supposé, à comparer aux maquettes) ; à égalité, la plus récente d'abord. « Plus récentes » compare le jour ; à jour égal, l'ordre de `data.json` est gardé : c'est l'ordre de la maquette (Emma Richardson avant Savory Bites Bistro le 19 août, bien que Savory Bites Bistro ait une heure plus tardive ; relevé par Codex). Même règle pour les trois dernières transactions d'un budget et pour la vue d'ensemble.
 
 Budgets :
 - chaque budget : catégorie, maximum, dépensé en août 2024 (somme des dépenses de la catégorie ce mois-là ; les entrées ne comptent pas), reste (maximum moins dépensé, jamais affiché en négatif), et ses trois dernières transactions, quel que soit le mois ;
@@ -56,7 +56,7 @@ Cagnottes :
 
 Factures récurrentes :
 - huit fournisseurs, une ligne chacun : la date d'échéance est le jour du mois de sa dernière transaction récurrente, et son montant celui de cette transaction ;
-- statut d'août 2024 : payée si une transaction de ce fournisseur existe en août (Spark Electric Solutions, Serenity Spa & Wellness, Elevate Education, Pixel Playground : 190,00 $) ; sinon à venir (Nimbus Data Storage le 21, ByteWise le 23, EcoFuel Energy le 29, Aqua Flow Utilities le 30 : 194,98 $) ; parmi les factures à venir, bientôt due si l'échéance tombe du 20 au 24 août (Nimbus et ByteWise : 59,98 $). « À venir » inclut donc « bientôt due », comme dans l'aperçu ;
+- statut d'août 2024 : payée si une transaction récurrente de ce fournisseur existe en août (Spark Electric Solutions, Serenity Spa & Wellness, Elevate Education, Pixel Playground : 190,00 $) ; sinon à venir (Nimbus Data Storage le 21, ByteWise le 23, EcoFuel Energy le 29, Aqua Flow Utilities le 30 : 194,98 $) ; parmi les factures à venir, bientôt due si l'échéance tombe du 20 au 24 août (Nimbus et ByteWise : 59,98 $). « À venir » inclut donc « bientôt due », comme dans l'aperçu ;
 - cas limites (aucun dans les données, supposés) : échéance le 24 et impayée, bientôt due ; le 25, à venir ; le 19 ou avant et impayée, à venir ;
 - recherche par nom ; tri comme les transactions, « plus récentes » voulant dire le plus tôt dans le mois ; la recherche ne change pas les trois totaux.
 
@@ -216,7 +216,7 @@ Découpage par Claude (note de l'usine `claude-splits-cards`), après une recher
 - découpe par écran, par chemin, par donnée et par règle (SPIDR de Mike Cohn, `mountaingoatsoftware.com`) : le téléphone d'abord (P01), puis les autres largeurs (P02) ; chaque action (ajouter, modifier, supprimer) dans sa carte ; une combinaison de règles dans sa propre carte (P10) ;
 - INVEST (Bill Wake, `xp123.com`) : chaque carte a de la valeur pour Max et se teste.
 
-Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la colonne « Fin » dit comment il saura qu'elle marche ; elle ne montre qu'une chose ; toutes ensemble couvrent les sections 2 à 4 (brief, ajouts choisis, livraison), sans rien en plus. Sauf P01 et P02, chaque carte marche au clavier seul, avec survol et focus visibles, sur téléphone, tablette et ordinateur. Les numéros P sont provisoires : le tableau de l'usine donne le vrai numéro (C-001…) à la création. La vue d'ensemble, hors de ses trois montants, vient en dernier, comme le conseille le brief. Chaque carte qui change une donnée vérifie qu'elle est encore là après un changement de page, une actualisation et une réouverture. Les chiffres de la colonne « Fin » viennent de la section 3 ; chaque carte reçoit à sa création un court scénario en français avec ses chiffres. Découpage revu après la relecture de GPT (P03, P09, P20 et P28 de la première version découpées ; dépendances corrigées).
+Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la colonne « Fin » dit comment il saura qu'elle marche ; elle ne montre qu'une chose ; toutes ensemble couvrent les sections 2 à 4 (brief, ajouts choisis, livraison), sans rien en plus. Sauf P01 et P02, chaque carte marche au clavier seul, avec survol et focus visibles, sur téléphone, tablette et ordinateur. Les numéros P sont provisoires : le tableau de l'usine donne le vrai numéro (C-001…) à la création. La vue d'ensemble, hors de ses trois montants, vient en dernier, comme le conseille le brief. Chaque carte qui change une donnée vérifie qu'elle est encore là après un changement de page, une actualisation et une réouverture. Les chiffres de la colonne « Fin » viennent de la section 3, et chaque exemple part des données de départ (recalculés de façon indépendante par Codex, séance 26 : tous justes) ; chaque carte reçoit à sa création un court scénario en français avec ses chiffres. Découpage revu après la relecture de GPT (P03, P09, P20 et P28 de la première version découpées ; dépendances corrigées).
 
 | N° | Ce que Max pourra essayer | Fin : comment il saura | Après |
 | --- | --- | --- | --- |
@@ -233,7 +233,7 @@ Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la co
 | P11 | La page Budgets montre chaque budget : maximum, dépensé en août, reste, trois dernières transactions | Entertainment 15 $ sur 50 $, Bills 150 $ sur 750 $, Personal Care 40 $ sur 100 $ ; Dining Out 133 $ sur 75 $, dépassement écrit en mots | P03 |
 | P12 | « See All » d'un budget ouvre ses transactions | Depuis Entertainment, la page Transactions s'ouvre filtrée sur Entertainment ; le lecteur d'écran dit quelle liste le lien ouvre | P11, P09 |
 | P13 | Les budgets s'affichent aussi en anneau | Au centre, 338 $ sur 975 $ ; chaque part a sa couleur et son nom écrit à côté | P11 |
-| P14 | J'ajoute un budget | Groceries, 200 $ : il apparaît avec son dépensé d'août et ses trois dernières transactions ; un champ vide ou un montant négatif donne un message ; il est encore là après actualisation et réouverture | P11 |
+| P14 | J'ajoute un budget | Groceries, 200 $ : il apparaît avec 78,50 $ dépensés en août, 121,50 $ de reste, et ses trois dernières transactions ; un champ vide ou un montant négatif donne un message ; il est encore là après actualisation et réouverture | P11 |
 | P15 | Je modifie un budget | Entertainment passe à 80 $ : le reste devient 65 $ ; encore là après réouverture ; « annuler » ne change rien | P11 |
 | P16 | Je supprime un budget | Après confirmation, il disparaît ; encore disparu après réouverture ; sans aucun budget, un message invite à en créer un | P11 |
 | P17 | La page Pots montre chaque cagnotte et sa progression | Cinq cagnottes, 920 $ au total ; Savings 159 $ et sa barre ; progression lisible en pourcentage écrit | P03 |
