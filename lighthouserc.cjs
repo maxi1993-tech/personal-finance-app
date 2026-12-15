@@ -18,6 +18,10 @@ module.exports = {
         "categories:best-practices": ["error", { minScore: 1 }],
         "categories:seo": ["error", { minScore: 0.9 }],
         "categories:performance": ["error", { minScore: 0.9 }],
+        // Règles de « bonnes pratiques » contrôlées une à une : un échec dit laquelle.
+        "errors-in-console": "error",
+        "inspector-issues": "error",
+        deprecations: "error",
         // Seuils « bons » des Core Web Vitals (web.dev) et poids maximal d'une page.
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
