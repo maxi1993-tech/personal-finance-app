@@ -60,7 +60,7 @@ Factures récurrentes :
 - cas limites (aucun dans les données, supposés) : échéance le 24 et impayée, bientôt due ; le 25, à venir ; le 19 ou avant et impayée, à venir ;
 - recherche par nom ; tri comme les transactions, « plus récentes » voulant dire le plus tôt dans le mois ; la recherche ne change pas les trois totaux.
 
-Formulaires (règle commune) : chaque champ obligatoire, format et limite a son message, en mots clairs, attaché à son champ ; les saisies restent après une erreur ; « annuler » ne change rien ; un double clic sur « confirmer » ne fait l'opération qu'une fois ; à la fermeture, le focus revient au bouton qui a ouvert le formulaire.
+Formulaires (règle commune) : chaque champ obligatoire, format et limite a son message, en mots clairs, attaché à son champ ; les saisies restent après une erreur ; « annuler » ne change rien ; un double clic sur « confirmer » ne fait l'opération qu'une fois ; à la fermeture, le focus revient au bouton qui a ouvert le formulaire ; après une suppression, ce bouton n'existe plus : le focus va à l'élément suivant de la liste, sinon au précédent, sinon au bouton de création.
 
 États vides et erreurs : plus aucun budget, plus aucune cagnotte, aucun résultat : un message et l'action possible ; `data.json` illisible : un message et un bouton pour réessayer ; sauvegarde du navigateur refusée ou illisible : l'application marche avec les données de départ et dit que les changements ne seront pas gardés.
 
@@ -247,7 +247,7 @@ Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la co
 | P25 | La page montre les totaux des factures | Payées 190,00 $, à venir 194,98 $, bientôt dues 59,98 $ | P24 |
 | P26 | Je cherche une facture par son nom | « byte » ne garde que ByteWise ; les totaux ne changent pas | P23 |
 | P27 | Je trie les factures | « Latest » met d'abord l'échéance la plus tôt dans le mois ; les autres tris comme dans la fiche de la carte | P23 |
-| P28 | La vue d'ensemble résume mes cagnottes | 920 $ épargnés et les quatre premières cagnottes ; après un versement (P21), le total suit ; le lien mène à Pots | P17, P02 |
+| P28 | La vue d'ensemble résume mes cagnottes | 920 $ épargnés et les quatre premières cagnottes ; après un versement (P21), le total suit ; le lien mène à Pots | P17, P21, P02 |
 | P29 | La vue d'ensemble résume mes budgets | Anneau 338 $ sur 975 $ et les budgets ; un budget supprimé n'y est plus ; le lien mène à Budgets | P13, P16, P02 |
 | P30 | La vue d'ensemble montre mes dernières transactions | Les cinq plus récentes, Emma Richardson d'abord ; le lien mène à Transactions | P06, P02 |
 | P31 | La vue d'ensemble résume mes factures récurrentes | Payées 190,00 $, à venir 194,98 $, bientôt dues 59,98 $ ; le lien mène à Recurring Bills | P25, P02 |
