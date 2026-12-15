@@ -14,13 +14,25 @@ Prérequis : Node (version de `.nvmrc`) et pnpm.
 pnpm install
 ```
 
+Le `.gitignore` à la racine est celui du défi et reste tel quel (décision `2026-12-15-challenge-files-and-mockups`). Les dossiers écrits par les outils (`node_modules/`, `test-results/`, `playwright-report/`, `.lighthouseci/`) s'ignorent donc dans `.git/info/exclude`, propre à chaque copie du dépôt :
+
+```bash
+printf 'node_modules/\ntest-results/\nplaywright-report/\n.lighthouseci/\n' >> .git/info/exclude
+```
+
 ## Tester
 
 ```bash
 pnpm test
 ```
 
-Lance tous les contrôles : tests dans un navigateur (téléphone, tablette, ordinateur), accessibilité, HTML, CSS, mise en forme, Lighthouse. Ils arrivent avec la maintenance des contrôles, avant la première carte (décision `2026-12-15-stack-and-tools`).
+Lance tous les contrôles (décision `2026-12-15-stack-and-tools`) : mise en forme (Prettier), HTML (html-validate), CSS (Stylelint), calculs (`node --test`), chaque page dans Chromium, Firefox et WebKit, en taille téléphone, tablette et ordinateur, avec l'accessibilité automatique (Playwright et axe), puis Lighthouse. La première fois, installer aussi les navigateurs de test :
+
+```bash
+pnpm exec playwright install --with-deps chromium firefox webkit
+```
+
+Sur GitHub, la CI lance en plus la recherche de secrets (Gitleaks) ; chaque contrôle y a sa propre étape, et toutes tournent même si l'une échoue. La version de main n'est publiée que si tout est vert.
 
 ## Voir l'application sur son ordinateur
 
