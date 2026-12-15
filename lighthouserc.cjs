@@ -22,7 +22,8 @@ module.exports = {
         "errors-in-console": "error",
         "inspector-issues": "error",
         deprecations: "error",
-        // Seuils « bons » des Core Web Vitals (web.dev) et poids maximal d'une page.
+        // Mesures de laboratoire au chargement : LCP et CLS (Core Web Vitals, seuils « bons » de web.dev),
+        // TBT (approximation de laboratoire de la réactivité, ce n'est pas l'INP), poids maximal d'une page.
         "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
         "total-blocking-time": ["error", { maxNumericValue: 200 }],
