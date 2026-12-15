@@ -254,5 +254,5 @@ Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la co
 | P32 | Je reviens aux données de départ | Après plusieurs changements (budget, cagnotte, versement), le bouton remet tout comme au premier chargement, après confirmation | P14, P15, P16, P18, P19, P20, P21, P22 |
 | P33 | L'application reste utilisable si les données ou la sauvegarde manquent | Données illisibles : un message et « réessayer » ; sauvegarde refusée par le navigateur : l'application marche et le dit | P14 |
 | P34 | L'application est prête à publier | Page 404 utile, aperçu de partage, mentions (éditeur, hébergeur, adresse IP enregistrée par GitHub), indexation permise | P03 |
-| P35 | L'application est publiée et je l'essaie sur mes appareils | Adresse en ligne qui répond ; essai sur mon téléphone, mon ordinateur et les navigateurs disponibles, ceux non essayés nommés ; retour en arrière essayé | Toutes |
+| P35 | L'application est publiée et je l'essaie sur mes appareils | Adresse en ligne qui répond ; essai sur mon téléphone, mon ordinateur et les navigateurs disponibles, ceux non essayés nommés ; retour en arrière essayé | P01 à P34 |
 | P36 | Ma solution est soumise sur Frontend Mentor | La page de ma solution sur Frontend Mentor montre l'adresse en ligne et le dépôt ; le README du dépôt présente le projet, ce que j'ai appris et une capture | P35 |
