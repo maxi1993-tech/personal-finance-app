@@ -3,9 +3,10 @@
 # Fichier de contrôle : une carte ne le change pas (maintenance seulement).
 name: ci
 
+# Chaque envoi, sur toute branche (secrets cherchés à chaque envoi, exigence H03) ;
+# la publication reste réservée à main (job deploy).
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
