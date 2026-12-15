@@ -25,6 +25,13 @@ for (const file of pages) {
     const response = await page.goto(`/${file}`);
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/\S/);
+    // Langue anglaise (exigence B11) et encodage UTF-8 déclaré dans la page (exigence I04).
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("meta[charset]")).toHaveAttribute(
+      "charset",
+      /^utf-8$/i,
+    );
+    expect(await page.evaluate(() => document.characterSet)).toBe("UTF-8");
 
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
