@@ -20,7 +20,7 @@ Ce que nous ajoutons, choisi pour le projet :
 - la mention « démonstration » de la section 1 ;
 - les états vides et les erreurs de la section 3.
 
-Ce que demande la livraison : publication, page 404, aperçu de partage, mentions (section 8, angles morts).
+Ce que demande la livraison : publication, page 404, aperçu de partage, mentions (section 8, angles morts), soumission de la solution sur Frontend Mentor (brief, « Submitting your solution »).
 
 Hors de l'application, pour l'instant : serveur, base de données, comptes et connexion (bonus du brief, décision à part plus tard) ; thème sombre ; autre langue que l'anglais.
 
@@ -255,3 +255,4 @@ Chaque carte répond aux quatre questions : Max peut l'essayer lui-même ; la co
 | P33 | L'application reste utilisable si les données ou la sauvegarde manquent | Données illisibles : un message et « réessayer » ; sauvegarde refusée par le navigateur : l'application marche et le dit | P14 |
 | P34 | L'application est prête à publier | Page 404 utile, aperçu de partage, mentions (éditeur, hébergeur, adresse IP enregistrée par GitHub), indexation permise | P03 |
 | P35 | L'application est publiée et je l'essaie sur mes appareils | Adresse en ligne qui répond ; essai sur mon téléphone, mon ordinateur et les navigateurs disponibles, ceux non essayés nommés ; retour en arrière essayé | Toutes |
+| P36 | Ma solution est soumise sur Frontend Mentor | La page de ma solution sur Frontend Mentor montre l'adresse en ligne et le dépôt ; le README du dépôt présente le projet, ce que j'ai appris et une capture | P35 |
