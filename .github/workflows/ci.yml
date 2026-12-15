@@ -1,0 +1,79 @@
+# Contrôles de l'application à chaque envoi, puis publication de main sur GitHub Pages
+# (décision 2026-12-15-stack-and-tools). Le contrôle exigé s'appelle « test ».
+# Fichier de contrôle : une carte ne le change pas (maintenance seulement).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: pnpm/action-setup@v6
+        if: ${{ !cancelled() }}
+        with:
+          version: 12.28.0
+      - uses: actions/setup-node@v7
+        if: ${{ !cancelled() }}
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - id: install
+        if: ${{ !cancelled() }}
+        run: pnpm install --frozen-lockfile
+      - name: Navigateurs de test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      # Chaque contrôle tourne même si un autre a échoué : un envoi montre tous ses défauts.
+      - name: Mise en forme (Prettier)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run lint:format
+      - name: HTML (html-validate)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run lint:html
+      - name: CSS (Stylelint)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run lint:css
+      - name: Calculs (node --test)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run test:unit
+      - name: Navigateurs et accessibilité (Playwright, axe)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run test:browser
+      - name: Lighthouse
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm run test:lighthouse
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+      - id: deployment
+        uses: actions/deploy-pages@v5
