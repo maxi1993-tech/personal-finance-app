@@ -1,0 +1,7 @@
+# Fichiers du défi, textes en Markdown et fichiers écrits par les outils
+challenge/
+*.md
+pnpm-lock.yaml
+test-results/
+playwright-report/
+.lighthouseci/

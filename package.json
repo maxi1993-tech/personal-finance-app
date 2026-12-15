@@ -1,0 +1,37 @@
+{
+  "name": "personal-finance-app",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "pnpm run lint && pnpm run test:unit && pnpm run test:browser && pnpm run test:lighthouse",
+    "lint": "pnpm run lint:format && pnpm run lint:html && pnpm run lint:css",
+    "lint:format": "prettier --check . --ignore-path .gitignore --ignore-path .prettier-ignore",
+    "lint:html": "html-validate app",
+    "lint:css": "stylelint --allow-empty-input \"app/**/*.css\"",
+    "test:unit": "node --test",
+    "test:browser": "playwright test",
+    "test:lighthouse": "lhci autorun",
+    "serve": "serve app --config ../serve.json --listen 4173 --no-clipboard"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0",
+    "html-validate": "11.29.0",
+    "prettier": "3.10.3",
+    "serve": "14.2.8",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}
