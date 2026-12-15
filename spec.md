@@ -14,7 +14,7 @@ Projet 1 de l'usine. Défi Frontend Mentor « Personal finance app » (premium, 
 Dans l'application :
 - cinq pages : vue d'ensemble, transactions, budgets, cagnottes (« Pots »), factures récurrentes (« Recurring Bills ») ;
 - les comportements de la section 3, sur téléphone, tablette et ordinateur, au clavier seul, avec survol et focus visibles ;
-- les changements de l'utilisateur (budgets, cagnottes, argent déplacé) gardés dans son navigateur entre deux visites (supposé utile, choix technique dans la décision du projet sur la technique).
+- les changements de l'utilisateur (budgets, cagnottes, argent déplacé) gardés dans son navigateur entre deux visites (supposé utile, décision `2026-12-15-stack-and-tools`).
 
 Hors de l'application, pour l'instant : serveur, base de données, comptes et connexion (bonus du brief, décision à part plus tard) ; thème sombre ; autre langue que l'anglais.
 
@@ -22,7 +22,7 @@ Hors de l'application, pour l'instant : serveur, base de données, comptes et co
 
 Date du jour de l'application : le 19 août 2024, date de la dernière transaction (Emma Richardson). « Ce mois-ci » veut dire août 2024.
 
-Navigation : un menu mène aux cinq pages ; sur ordinateur, il peut être réduit (« Minimize Menu ») ; adresses lisibles : `/`, `/transactions`, `/budgets`, `/pots`, `/recurring-bills`.
+Navigation : un menu mène aux cinq pages ; sur ordinateur, il peut être réduit (« Minimize Menu ») ; une page par adresse : `index.html`, `transactions.html`, `budgets.html`, `pots.html`, `recurring-bills.html` (décision `2026-12-15-stack-and-tools`).
 
 Vue d'ensemble :
 - solde actuel, revenus, dépenses (`balance` de `data.json`) ;
@@ -65,7 +65,7 @@ Formulaires : un champ obligatoire vide donne un message qui dit quoi corriger.
 
 ## 5. Hébergement et mise en ligne
 
-- GitHub Pages (gratuit, HTTPS imposé) ; limites connues : site statique, pas d'en-têtes HTTP réglables (supposé, vérifié à la décision technique).
+- GitHub Pages (gratuit, HTTPS automatique) ; limites connues : site statique, pas d'en-têtes HTTP réglables (supposé). Outils et seuils : décision `2026-12-15-stack-and-tools`.
 - Prévisualisation en ligne dès la première carte ; publication officielle à la fin (plan de l'usine, étape 5).
 - Retour en un geste à la dernière version qui marchait, essayé une fois avant la publication.
 - Aucun secret dans le dépôt, contrôlé avant chaque envoi ; dépendances surveillées par un outil de GitHub.
@@ -85,7 +85,7 @@ Aucun coût nouveau : GitHub et GitHub Pages gratuits, compte Figma gratuit, adr
 - Images, icônes, données et textes : fournis par le défi, utilisables pour un portfolio ; Figma jamais publié (décision `2026-12-15-challenge-files-and-mockups`). Police Public Sans : licence OFL (`challenge/starter-code/assets/fonts/OFL.txt`).
 - Aucune donnée personnelle envoyée nulle part ; les changements restent dans le navigateur de l'utilisateur. Aucun cookie, aucun traceur, aucune mesure d'audience, aucune ressource d'un tiers.
 - Déclaration d'accessibilité : non obligatoire pour un projet personnel (supposé, d'après le RGAA, qui vise les services publics et les grandes entreprises) ; l'application vise quand même les critères de la section E.
-- Licence de notre code : MIT, sauf `challenge/`, qui reste sous les conditions de Frontend Mentor (supposé suffisant, à vérifier à la décision technique).
+- Licence de notre code : MIT, sauf `challenge/`, qui reste sous les conditions de Frontend Mentor (supposé suffisant).
 
 ## 9. Livraison
 
@@ -116,7 +116,7 @@ Chaque numéro de `docs/design/web-project-checklist.md` (liste de l'usine) a sa
 | B08 | CI : accessibilité automatique |
 | B09 | Chaque carte qui affiche une image ; CI : accessibilité automatique |
 | B10 | § 1 : titre « Frontend Mentor | … » ; README |
-| B11 | CI : validation du HTML (`lang="en"`) |
+| B11 | CI : accessibilité automatique (`lang="en"`) |
 | B12 | § 4 |
 | C01 | Ne s'applique pas : application personnelle, pas de référencement visé |
 | C02 | CI : Lighthouse, référencement |
