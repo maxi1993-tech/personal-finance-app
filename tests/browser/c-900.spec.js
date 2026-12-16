@@ -34,6 +34,11 @@ test("2. Le lecteur d'écran lit la ligne d'essai en français", async ({
   const line = page.getByText(qualificationLine, { exact: true });
   await expect(line).toBeVisible();
 
+  // Le texte doit être donné aux lecteurs d'écran : s'il est caché par
+  // aria-hidden, sur la ligne ou sur un parent, il manque dans cet arbre.
+  const accessibilityTree = await page.locator("body").ariaSnapshot();
+  expect(accessibilityTree).toContain(qualificationLine);
+
   const lineLanguage = await readingLanguageOf(line);
   expect(lineLanguage).toMatch(/^fr(-|$)/i);
 });
