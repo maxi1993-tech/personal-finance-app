@@ -1,0 +1,72 @@
+# Contrôle « gate » : la version approuvée par Max, et rien de ce qu'il a approuvé n'a changé.
+# Déclenché par pull_request : GitHub bloque pull_request_target sur un dépôt public par défaut.
+# Une carte qui change .github/ est refusée ci-dessous ; une maintenance qui le change passe par Max (contournement de la règle).
+# Aucun code de la carte n'est lancé ici : seulement l'API de GitHub.
+name: gate
+run-name: gate ${{ github.event.pull_request.head.sha }}
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  statuses: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  PR: ${{ github.event.pull_request.number }}
+  HEAD: ${{ github.event.pull_request.head.sha }}
+  BASE: ${{ github.event.pull_request.base.sha }}
+  MAX: maxi1993-tech
+  # Chemins approuvés : les tests, leurs données, ce qui décide de leur exécution, les consignes du relecteur.
+  APPROVED: '^(tests/|challenge/|package\.json$|pnpm-lock\.yaml$|playwright\.config\.js$|lighthouserc\.cjs$|serve\.json$|AGENTS\.md$|\.htmlvalidate\.json$|\.[a-z-]*rc|\.prettier-ignore$)'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      need: ${{ steps.c.outputs.need }}
+    steps:
+      - id: c
+        run: |
+          set -euo pipefail
+          status() { gh api -X POST "repos/$REPO/statuses/$HEAD" -f state="$1" -f context=gate -f description="$2" -f target_url="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID" >/dev/null; }
+          trap 'status failure "preuve GitHub illisible : contrôle en erreur"' ERR
+          status pending "contrôle en cours"
+          echo "need=false" >> "$GITHUB_OUTPUT"
+          gh api "repos/$REPO/compare/$BASE...$HEAD" --jq '.files[].filename' > changed.txt
+          if grep -q '^\.github/' changed.txt; then
+            status failure "la carte change .github/ : refusé"; exit 0
+          fi
+          gh api --paginate "repos/$REPO/pulls/$PR/commits" --jq '.[].sha' > commits.txt
+          approved=""
+          for id in $(gh api --paginate "repos/$REPO/actions/workflows/gate.yml/runs?event=pull_request" --jq '.workflow_runs[].id'); do
+            sha=$(gh api "repos/$REPO/actions/runs/$id" --jq '.display_title' | sed -n 's/^gate \([0-9a-f]\{40\}\)$/\1/p')
+            [ -n "$sha" ] && grep -qx "$sha" commits.txt || continue
+            ok=$(gh api "repos/$REPO/actions/runs/$id/approvals" --jq "[.[] | select(.state==\"approved\" and .user.login==\"$MAX\")] | length")
+            [ "$ok" -gt 0 ] || continue
+            # garder l'approbation la plus récente dans l'ordre des commits de la PR
+            if [ -z "$approved" ] || [ "$(grep -nx "$sha" commits.txt | cut -d: -f1)" -gt "$(grep -nx "$approved" commits.txt | cut -d: -f1)" ]; then approved=$sha; fi
+          done
+          {
+            echo "## Version à approuver : \`$HEAD\`"
+            echo "Fichiers de la carte : $(tr '\n' ' ' < changed.txt)"
+            echo "Dernière approbation de Max : ${approved:-aucune}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$approved" ]; then
+            status pending "en attente de l'approbation de Max"; echo "need=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          gh api "repos/$REPO/compare/$approved...$HEAD" --jq '.files[].filename' > since.txt
+          if grep -Eq "$APPROVED" since.txt; then
+            echo "Changé depuis l'approbation : $(grep -E "$APPROVED" since.txt | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
+            status pending "approuvé changé depuis ${approved:0:7} : nouvelle approbation"; echo "need=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          status success "approuvé par Max sur ${approved:0:7}, rien d'approuvé n'a changé"
+  approve:
+    needs: check
+    if: needs.check.outputs.need == 'true'
+    runs-on: ubuntu-latest
+    environment: validation-max
+    steps:
+      - run: |
+          gh api -X POST "repos/$REPO/statuses/$HEAD" -f state=success -f context=gate -f description="approuvé par Max sur ${HEAD:0:7}" -f target_url="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID" >/dev/null
