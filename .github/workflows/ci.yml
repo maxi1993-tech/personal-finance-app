@@ -4,7 +4,7 @@
 name: ci
 
 # Chaque envoi, sur toute branche (secrets cherchés à chaque envoi, exigence H03) ;
-# la publication reste réservée à main (job deploy).
+# la publication reste réservée à main (jobs package et deploy).
 on:
   push:
   pull_request:
@@ -58,8 +58,21 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm run test:lighthouse
 
-  deploy:
+  # Paquet du site, dans son propre job : publié dans le même job, GitHub ne le trouve
+  # parfois pas encore (défaut ouvert, actions/deploy-pages n° 451). Séparé, une relance
+  # de deploy seul réutilise ce paquet au lieu d'en fabriquer un second.
+  package:
     needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+
+  deploy:
+    needs: package
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -72,9 +85,5 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: app
       - id: deployment
         uses: actions/deploy-pages@v5
