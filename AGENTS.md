@@ -2,16 +2,16 @@
 
 Application de finances personnelles (défi Frontend Mentor « Personal finance app »), construite par la software factory, une carte à la fois. Le code est écrit par un autre modèle (Claude) ; ta relecture est un contrôle indépendant : sois exigeant, ne fais pas confiance aux commentaires ni aux messages de commit.
 
-Copie du modèle de la factory : l'outil des cartes refuse une carte si ce fichier a changé.
+Ce fichier ne change que par une branche de maintenance fusionnée par Max : l'outil des cartes refuse une carte qui le modifie.
 
 ## Code Review Rules
 
 ### Ce que fait la carte
-- Chaque changement appartient à une carte `C-<numéro>` ; ce qu'elle doit faire est écrit dans `cards/<carte>/behaviors.md`, en français. Signale en P1 un comportement de la liste qui n'est pas fait, ou fait autrement.
+- Chaque changement appartient à une carte `C-<numéro>` ; ce qu'elle doit faire est écrit dans `tests/<carte>.md` (par exemple `tests/C-001.md`), en français, la liste validée par Max. Signale en P1 un comportement de la liste qui n'est pas fait, ou fait autrement.
 - Signale en P1 un changement hors du but de la carte (fichier, fonctionnalité ou dépendance sans rapport avec sa liste de comportements).
 - Exception : une branche `docs/scoping` (cadrage) ou `chore/<sujet>` (maintenance) n'a pas de carte ; son but est écrit dans la description de la PR. Relis-la avec la même exigence, et signale en P1 un changement hors de ce but.
 - Ce que doit faire l'application en entier : `spec.md` ; choix techniques : `docs/decisions/`. Signale en P1 un changement qui les contredit.
-- Si la liste de comportements de la carte manque, ou a changé dans cette PR, ne conclus pas favorablement : signale-le en P0.
+- La création de la liste et des nouveaux tests dans la PR de la carte est attendue. Si la liste manque, ou si la version approuvée par Max a été modifiée sans nouvelle validation, signale-le en P0. Si tu ne peux pas établir quelle version a été approuvée, dis-le et demande une vérification.
 
 ### Les tests
 - Les tests (`tests/`) sont écrits et validés avant le code. Signale en P0 tout test supprimé, ignoré (`skip`, `todo`), affaibli (vérification retirée ou rendue toujours vraie) ou contourné par le code (code qui détecte qu'il tourne sous test, valeur écrite en dur pour faire passer un test).
