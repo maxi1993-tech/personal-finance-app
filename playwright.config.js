@@ -5,10 +5,30 @@ import { defineConfig } from "@playwright/test";
 const port = 4173;
 
 const browsers = ["chromium", "firefox", "webkit"];
+// Découverte par défaut de Playwright gardée pour tous les projets. Seuls les
+// fichiers « *.phone.spec.js », propres au téléphone, sont exclus des projets
+// tablette et ordinateur : ils ne tournent que sur les trois projets téléphone.
+const phoneOnlyTests = "**/*.phone.spec.js";
+
 const sizes = [
-  { name: "phone", viewport: { width: 375, height: 812 }, touch: true },
-  { name: "tablet", viewport: { width: 768, height: 1024 }, touch: true },
-  { name: "desktop", viewport: { width: 1440, height: 900 }, touch: false },
+  {
+    name: "phone",
+    viewport: { width: 375, height: 812 },
+    touch: true,
+    testIgnore: [],
+  },
+  {
+    name: "tablet",
+    viewport: { width: 768, height: 1024 },
+    touch: true,
+    testIgnore: [phoneOnlyTests],
+  },
+  {
+    name: "desktop",
+    viewport: { width: 1440, height: 900 },
+    touch: false,
+    testIgnore: [phoneOnlyTests],
+  },
 ];
 
 export default defineConfig({
@@ -22,6 +42,7 @@ export default defineConfig({
   projects: browsers.flatMap((browserName) =>
     sizes.map((size) => ({
       name: `${browserName}-${size.name}`,
+      testIgnore: size.testIgnore,
       use: {
         browserName,
         viewport: size.viewport,
