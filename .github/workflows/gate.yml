@@ -34,7 +34,11 @@ jobs:
           trap 'status failure "preuve GitHub illisible : contrôle en erreur"' ERR
           status pending "contrôle en cours"
           echo "need=false" >> "$GITHUB_OUTPUT"
+          # La comparaison de GitHub ne liste que 300 fichiers au plus, sans le signaler : à 300, refus.
           gh api "repos/$REPO/compare/$BASE...$HEAD" --jq '.files[].filename' > changed.txt
+          if [ "$(wc -l < changed.txt)" -ge 300 ]; then
+            status failure "300 fichiers ou plus : liste tronquée par GitHub, refusé"; exit 0
+          fi
           if grep -q '^\.github/' changed.txt; then
             status failure "la carte change .github/ : refusé"; exit 0
           fi
@@ -57,6 +61,9 @@ jobs:
             status pending "en attente de l'approbation de Max"; echo "need=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           gh api "repos/$REPO/compare/$approved...$HEAD" --jq '.files[].filename' > since.txt
+          if [ "$(wc -l < since.txt)" -ge 300 ]; then
+            status failure "300 fichiers ou plus depuis l'approbation : liste tronquée, refusé"; exit 0
+          fi
           if grep -Eq "$APPROVED" since.txt; then
             echo "Changé depuis l'approbation : $(grep -E "$APPROVED" since.txt | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
             status pending "approuvé changé depuis ${approved:0:7} : nouvelle approbation"; echo "need=true" >> "$GITHUB_OUTPUT"; exit 0
