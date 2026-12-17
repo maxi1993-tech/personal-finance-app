@@ -125,16 +125,28 @@ async function expectReadable(text) {
 
 // Vérifie qu'un texte se lit en entier : rien ne le recouvre en son centre
 // (contrôle de Playwright avant un clic, sans cliquer), et aucun bloc autour
-// ne coupe son contenu en largeur.
+// ne coupe son contenu, ni en largeur, ni en hauteur (par exemple une hauteur
+// fixe trop petite pour le texte agrandi, avec le surplus caché).
 async function expectWhole(text) {
   await text.click({ trial: true, timeout: 5000 });
   for (const block of await text.locator("xpath=ancestor-or-self::*").all()) {
-    const isCut = await block.evaluate(
-      (element) =>
-        getComputedStyle(element).overflowX !== "visible" &&
-        element.scrollWidth > element.clientWidth,
+    const cut = await block.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        inWidth:
+          style.overflowX !== "visible" &&
+          element.scrollWidth > element.clientWidth,
+        inHeight:
+          style.overflowY !== "visible" &&
+          element.scrollHeight > element.clientHeight,
+      };
+    });
+    expect(cut.inWidth, "un bloc autour du texte le coupe en largeur").toBe(
+      false,
     );
-    expect(isCut, "un bloc autour du texte le coupe en largeur").toBe(false);
+    expect(cut.inHeight, "un bloc autour du texte le coupe en hauteur").toBe(
+      false,
+    );
   }
 }
 
