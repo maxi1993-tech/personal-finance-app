@@ -1,0 +1,77 @@
+/* Styles de l'application, d'après la maquette téléphone du Figma.
+   Tailles de texte en rem : elles suivent la taille de texte choisie par
+   l'utilisateur (texte agrandi à 200 %, exigence E05). Espacements en px :
+   ils ne grandissent pas avec le texte, qui garde ainsi la place de s'afficher. */
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("assets/fonts/PublicSans-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --color-grey-900: #201f24;
+  --color-grey-500: #696868;
+  --color-beige-100: #f8f4f0;
+  --color-white: #fff;
+  --radius: 12px;
+
+  color: var(--color-grey-900);
+  background: var(--color-beige-100);
+  font-family: "Public Sans", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 24px 16px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Résumé : trois cartes empilées, le solde en foncé. */
+.summary {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.summary-item {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.summary-item-highlighted {
+  color: var(--color-white);
+  background: var(--color-grey-900);
+}
+
+.summary-item dt {
+  color: var(--color-grey-500);
+  font-size: 0.875rem;
+}
+
+.summary-item-highlighted dt {
+  color: var(--color-white);
+}
+
+/* Un montant trop large pour l'écran passe à la ligne après une virgule des
+   milliers (voir overview.js), jamais au milieu d'un groupe de chiffres. */
+.summary-item dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

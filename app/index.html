@@ -9,11 +9,27 @@
     />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="overview.js"></script>
     <title>Overview | Personal finance app</title>
   </head>
   <body>
     <main>
       <h1>Overview</h1>
+      <dl class="summary">
+        <div class="summary-item summary-item-highlighted">
+          <dt>Current Balance</dt>
+          <dd data-balance="current"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Income</dt>
+          <dd data-balance="income"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Expenses</dt>
+          <dd data-balance="expenses"></dd>
+        </div>
+      </dl>
     </main>
   </body>
 </html>
