@@ -127,6 +127,8 @@ async function expectReadable(text) {
 // (contrôle de Playwright avant un clic, sans cliquer), et aucun bloc autour
 // ne coupe son contenu, ni en largeur, ni en hauteur (par exemple une hauteur
 // fixe trop petite pour le texte agrandi, avec le surplus caché).
+// La page elle-même peut défiler vers le bas : en hauteur, on ne compte donc
+// pas l'élément racine ni le corps de page.
 async function expectWhole(text) {
   await text.click({ trial: true, timeout: 5000 });
   for (const block of await text.locator("xpath=ancestor-or-self::*").all()) {
@@ -138,6 +140,8 @@ async function expectWhole(text) {
           element.scrollWidth > element.clientWidth,
         inHeight:
           style.overflowY !== "visible" &&
+          element !== document.documentElement &&
+          element !== document.body &&
           element.scrollHeight > element.clientHeight,
       };
     });
